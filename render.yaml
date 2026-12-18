@@ -1,0 +1,29 @@
+# Konfigurasi deployment Render untuk LAYAR API (FastAPI + Uvicorn)
+# Catatan: disiapkan sebagai konfigurasi siap pakai; JANGAN deploy otomatis tanpa izin eksplisit.
+
+services:
+  - type: web
+    name: layar-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: |
+      pip install uv
+      uv sync --no-dev
+      uv run python -m ml.train
+      uv run python -m ml.evaluate
+    startCommand: uv run uvicorn apps.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: LAYAR_DATA_MODE
+        value: local
+      - key: LAYAR_CORS_ORIGINS
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TMDB_API_KEY
+        sync: false

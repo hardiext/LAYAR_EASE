@@ -1,0 +1,29 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js / pnpm
+node_modules/
+apps/web/.next/
+apps/web/out/
+.pnpm-store/
+
+# Data mentah, turunan, dan artefak model
+data/raw/
+data/processed/
+ml/artifacts/
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.local
+.env.*.local
+
+# Log lokal dan berkas sementara
+logs/
+*.log
+.DS_Store
+Thumbs.db

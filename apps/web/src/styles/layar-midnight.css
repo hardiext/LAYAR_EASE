@@ -1,0 +1,110 @@
+/* LAYAR V2 — Midnight Monochrome Design Tokens & Component Primitives */
+
+:root {
+  /* Pure monochrome dark surfaces */
+  --midnight-bg: #080808;
+  --midnight-bg-subtle: #0e0e0e;
+  --midnight-surface: #141414;
+  --midnight-surface-elevated: #1b1b1b;
+  --midnight-surface-hover: #232323;
+
+  /* Crisp hairline borders */
+  --midnight-border: rgba(255, 255, 255, 0.08);
+  --midnight-border-strong: rgba(255, 255, 255, 0.18);
+  --midnight-border-subtle: rgba(255, 255, 255, 0.05);
+
+  /* High-contrast monochrome ink hierarchy */
+  --midnight-ink: #ffffff;
+  --midnight-ink-soft: #e5e5e5;
+  --midnight-muted: #a3a3a3;
+  --midnight-subtle: #737373;
+
+  /* Active pill & primary CTA tokens (white on black) */
+  --midnight-pill-active-bg: #ffffff;
+  --midnight-pill-active-ink: #080808;
+  --midnight-pill-idle-bg: #161616;
+  --midnight-pill-idle-hover: #222222;
+  --midnight-pill-idle-ink: #b5b5b5;
+
+  /* Radii & motion */
+  --midnight-radius-pill: 9999px;
+  --midnight-radius-poster: 16px;
+  --midnight-radius-panel: 20px;
+  --midnight-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Monochrome pill buttons */
+.midnight-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--midnight-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition:
+    background-color 180ms var(--midnight-ease),
+    color 180ms var(--midnight-ease),
+    border-color 180ms var(--midnight-ease),
+    transform 180ms var(--midnight-ease);
+}
+
+.midnight-pill-active {
+  background-color: var(--midnight-pill-active-bg);
+  color: var(--midnight-pill-active-ink);
+  font-weight: 600;
+}
+
+.midnight-pill-idle {
+  background-color: var(--midnight-pill-idle-bg);
+  color: var(--midnight-pill-idle-ink);
+}
+
+.midnight-pill-idle:hover {
+  background-color: var(--midnight-pill-idle-hover);
+  color: var(--midnight-ink);
+}
+
+/* Horizontal movie collection rail */
+.midnight-rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding-top: 0.25rem;
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.midnight-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cinematic portrait poster card hover */
+.midnight-poster-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--midnight-radius-poster);
+  background-color: var(--midnight-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 240ms var(--midnight-ease),
+    box-shadow 240ms var(--midnight-ease),
+    border-color 240ms var(--midnight-ease);
+}
+
+.group:hover .midnight-poster-frame,
+.group:focus-visible .midnight-poster-frame {
+  transform: translateY(-4px) scale(1.018);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
+}
+
+.midnight-poster-img {
+  transition: transform 320ms var(--midnight-ease);
+}
+
+.group:hover .midnight-poster-img {
+  transform: scale(1.04);
+}
