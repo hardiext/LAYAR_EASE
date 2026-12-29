@@ -6,6 +6,8 @@ import csv
 import hashlib
 import json
 import re
+import shutil
+import ssl
 import urllib.request
 import zipfile
 from collections.abc import Iterable
@@ -110,7 +112,18 @@ def download_movielens_100k(target_raw_dir: Path, url: str = MOVIELENS_100K_URL)
 
     target_raw_dir.parent.mkdir(parents=True, exist_ok=True)
     zip_path = target_raw_dir.parent / "ml-100k.zip"
-    urllib.request.urlretrieve(url, zip_path)
+    ssl_context: ssl.SSLContext | None = None
+    if url.lower().startswith("https://"):
+        try:
+            import certifi
+
+            ssl_context = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            ssl_context = ssl.create_default_context()
+    with urllib.request.urlopen(url, context=ssl_context, timeout=60) as resp, zip_path.open(
+        "wb"
+    ) as dst:
+        shutil.copyfileobj(resp, dst)
     archive_sha256 = compute_file_sha256(zip_path)
 
     extract_root = target_raw_dir.parent.resolve()

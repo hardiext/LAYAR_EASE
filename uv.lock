@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.15"
 
 [[package]]
@@ -326,6 +326,7 @@ name = "layar"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "fastapi" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -342,6 +343,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = ">=2024.0.0" },
     { name = "fastapi", specifier = ">=0.115.0,<1.0.0" },
     { name = "matplotlib", specifier = ">=3.9.0,<4.0.0" },
     { name = "numpy", specifier = "==2.3.5" },

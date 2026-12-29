@@ -26,24 +26,26 @@ Layar/
 
 ## Prasyarat (Windows PowerShell)
 
-- **uv** (diuji pada `0.11.6`) + Python `3.12`–`3.14` (diuji lokal pada `3.14.3` + `NumPy 2.3.5`, kompatibel Python `3.12`)
-- **Node.js** (diuji pada `v24.11.1`) & **pnpm** (diuji pada `12.25.1`)
+- **uv** (diuji pada `0.11.6` dan `0.13.12`) + Python `3.12`–`3.14` (diuji lokal pada `3.12.10` dan `3.14.3` + `NumPy 2.3.5`)
+- **Node.js** (diuji pada `v24.11.1` dan `v24.22.0`) & **pnpm** (diuji pada `12.25.1` dan `12.31.0`; bila `pnpm` global belum aktif, gunakan `corepack pnpm`)
 - Dataset MovieLens 100K di `data/raw/ml-100k/` (`u.data`, `u.item`, `u.genre`). Jika belum ada, unduh secara aman via:
   ```powershell
-  .venv\Scripts\python.exe -c "from pathlib import Path; from ml.data import download_movielens_100k; print(download_movielens_100k(Path('data/raw/ml-100k')))"
+  uv run --frozen python -c "from pathlib import Path; from ml.data import download_movielens_100k; print(download_movielens_100k(Path('data/raw/ml-100k')))"
   ```
 
 ## A. Perintah yang Sudah Diuji Nyata di Windows PowerShell
 
-Jalankan seluruh perintah berikut dari root proyek (`D:\web3\Layar`). Seluruh urutan di bawah telah diuji di workspace maupun dari direktori bersih sementara (`%TEMP%\layar-clean-setup-check`).
+Jalankan seluruh perintah berikut dari root repositori (`LAYAR_EASE`). Set `$env:LAYAR_DATA_MODE = "local"` untuk memastikan seluruh proses berjalan di mode lokal tanpa menulis ke layanan cloud.
 
 ### 1. Instalasi dependensi Python (`uv`) & Web (`pnpm`)
 
 ```powershell
-uv venv .venv --no-python-downloads
-uv sync --frozen --no-python-downloads --python .venv\Scripts\python.exe
+$env:LAYAR_DATA_MODE = "local"
+uv sync --frozen
 pnpm --dir apps/web install --frozen-lockfile
 ```
+
+> Catatan: bila `pnpm` belum terpasang secara global di `PATH`, ganti `pnpm` dengan `corepack pnpm` pada perintah di atas maupun perintah web di bawah.
 
 ### 2. Pembersihan data & pelatihan model demo EASE penuh
 

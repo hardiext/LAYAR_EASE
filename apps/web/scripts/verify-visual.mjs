@@ -15,7 +15,9 @@ if (!executablePath) {
 }
 
 const APP_URL = process.env.LAYAR_WEB_URL || "http://localhost:3000";
-const OUT_DIR = path.resolve(process.cwd(), "../../docs/screenshots");
+const OUT_DIR = process.env.LAYAR_SCREENSHOT_DIR
+  ? path.resolve(process.env.LAYAR_SCREENSHOT_DIR)
+  : path.resolve(process.cwd(), "../../docs/screenshots");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 function assert(cond, msg) {
