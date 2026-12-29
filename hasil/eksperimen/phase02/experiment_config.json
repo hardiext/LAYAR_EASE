@@ -1,0 +1,75 @@
+{
+  "phase": "02",
+  "title": "Multi-K Evaluation and Personalized Baseline Comparison",
+  "generated_at": "2026-12-29T05:31:26.513549+00:00",
+  "dataset": {
+    "name": "MovieLens 100K",
+    "input_hashes": {
+      "u.data": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490",
+      "u.item": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701",
+      "u.genre": "9757e0d3e6b298159a80dd48eaf938114690e911e39af97a76949ef1663610bb"
+    },
+    "cleaning_stats": {
+      "raw_ratings": 100000,
+      "raw_users": 943,
+      "raw_items": 1682,
+      "unknown_item_ids": [
+        267
+      ],
+      "unknown_ratings_removed": 9,
+      "after_unknown_removed_ratings": 99991,
+      "duplicate_movie_groups": 18,
+      "duplicate_ratings_removed": 307,
+      "clean_ratings": 99684,
+      "clean_users": 943,
+      "clean_items": 1663,
+      "positive_ratings": 55198,
+      "non_positive_ratings": 44486,
+      "rating_distribution": {
+        "1": 6083,
+        "2": 11337,
+        "3": 27066,
+        "4": 34058,
+        "5": 21140
+      },
+      "sparsity": 0.9364344931064673
+    }
+  },
+  "parameters": {
+    "positive_threshold": 4,
+    "ease_lambda_reg": 100.0,
+    "item_knn_similarity": "cosine",
+    "item_knn_neighbor_count": 40,
+    "item_knn_matrix_orientation": "W shape (n_items, n_items), column j holds top-N positive neighbors of target item j; scores = X_user @ W",
+    "item_knn_zero_score_policy": "If train_pos_count == 0, fallback to MostPopular; if train_pos_count > 0 and all eligible unseen scores == 0.0, rank deterministically by canonical movie_id ascending.",
+    "n_folds": 5,
+    "seed": 42,
+    "rng": "numpy.random.default_rng(42)",
+    "k_values": [
+      5,
+      10,
+      20
+    ],
+    "algorithms": [
+      "most_popular",
+      "item_knn",
+      "ease"
+    ],
+    "metrics": [
+      "precision",
+      "recall",
+      "ndcg",
+      "hit_rate"
+    ],
+    "tie_break": "score descending, canonical movie_id ascending",
+    "negative_sampling": false,
+    "dtype": "float64"
+  },
+  "environment": {
+    "python_version": "3.12.10",
+    "numpy_version": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4"
+  }
+}

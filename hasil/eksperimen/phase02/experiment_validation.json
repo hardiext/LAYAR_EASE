@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "coverage": {
+    "algorithms_count": 3,
+    "k_values_count": 3,
+    "metrics_count": 4,
+    "folds_count": 5,
+    "expected_aggregate_combinations": 36,
+    "actual_aggregate_combinations": 36,
+    "expected_individual_fold_metric_values": 180,
+    "actual_individual_fold_metric_values": 180
+  },
+  "invariants": {
+    "exact_fold_partition_and_disjoint_train_test": true,
+    "no_test_items_in_seen_train": true,
+    "identical_candidate_mask_all_algorithms": true,
+    "identical_eligible_users_all_algorithms_and_k": true,
+    "no_negative_sampling": true,
+    "zero_diagonals_ease_and_item_knn": true,
+    "prefix_checks_passed": 28224,
+    "recall_and_hit_rate_monotonicity_checks_passed": 28224
+  },
+  "population_and_fallback": {
+    "total_evaluated_user_fold_pairs": 4704,
+    "cold_start_fallback_counts": {
+      "ease": 0,
+      "item_knn": 0,
+      "most_popular": 0
+    },
+    "item_knn_all_zero_eligible_pairs": 0,
+    "folds": [
+      {
+        "fold": 1,
+        "train_ratings": 79747,
+        "test_ratings": 19937,
+        "test_positives": 11029,
+        "evaluated_users": 942,
+        "excluded_users": 1
+      },
+      {
+        "fold": 2,
+        "train_ratings": 79747,
+        "test_ratings": 19937,
+        "test_positives": 11043,
+        "evaluated_users": 942,
+        "excluded_users": 1
+      },
+      {
+        "fold": 3,
+        "train_ratings": 79747,
+        "test_ratings": 19937,
+        "test_positives": 11043,
+        "evaluated_users": 940,
+        "excluded_users": 3
+      },
+      {
+        "fold": 4,
+        "train_ratings": 79747,
+        "test_ratings": 19937,
+        "test_positives": 11051,
+        "evaluated_users": 939,
+        "excluded_users": 4
+      },
+      {
+        "fold": 5,
+        "train_ratings": 79748,
+        "test_ratings": 19936,
+        "test_positives": 11032,
+        "evaluated_users": 941,
+        "excluded_users": 2
+      }
+    ]
+  },
+  "baseline_regression_status": "PASS"
+}

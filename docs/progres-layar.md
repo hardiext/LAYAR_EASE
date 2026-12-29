@@ -58,3 +58,40 @@ Dokumen ini mencatat hasil verifikasi aktual, perubahan terarah, dan langkah pem
   corepack pnpm --dir apps/web run test
   corepack pnpm --dir apps/web run build
   ```
+
+---
+
+## Fase 02 — Evaluasi Multi-K (`K = 5, 10, 20`) & Pembanding Terpersonalisasi (`Item-KNN`)
+
+- **Tanggal Verifikasi**: 29 Desember 2026
+- **Branch Kerja Lokal**: `cholid/layar-review`
+- **Commit Checkpoint Fase 01**: `5720eb3` (di atas commit dasar `75f5b169e22f33bc4c2acf6cb5826ca26128ec87`)
+- **Perubahan Terarah**:
+  - Menambahkan `certifi>=2024.0.0` sebagai dependensi langsung di `pyproject.toml` + `uv.lock` (karena `ml/data.py` mengimpor `certifi` langsung).
+  - Menambahkan modul pembanding `ml/item_knn.py` (Item-KNN *cosine similarity* pada `X` biner positif, `float64`, diagonal nol, `neighbor_count = 40` ditetapkan sebelum melihat hasil, tie-break ID kanonik menaik, fallback `MostPopular` pada *cold-start*).
+  - Menambahkan runner terpisah `ml/experiments.py` yang mengekspor seluruh keluaran Fase 02 ke `hasil/eksperimen/phase02/` (8 berkas JSON/CSV + 5 grafik PNG) tanpa mengubah `ml/evaluate.py` maupun berkas `hasil/` lama.
+  - Menambahkan pengujian otomatis `tests/test_item_knn.py` dan `tests/test_experiments.py` (total `22` tes Python).
+  - Menyusun laporan akademik eksperimen di `docs/eksperimen-phase02.md` (PDF revisi tetap berstatus `DRAF`).
+- **Hasil Verifikasi Nyata**:
+  - `uv run --frozen python -m ml.experiments` → **PASS** (`~20` detik total; `36` kombinasi agregat, `180` nilai fold, `28.224` uji awalan, `28.224` uji monotonisitas, hash 5-fold `b88eb63307f1bf7f9b18994b874821b36b1788103d5c9b8c5685207b5fd6359b`).
+  - Regresi baseline Top-10 (`baseline_regression.json`) → **PASS** (selisih `0,0` presisi penuh terhadap `hasil/ringkasan.json` untuk EASE dan MostPopular).
+  - `uv run --frozen pytest -q` → **PASS** (`22 passed`).
+  - `uv run --frozen ruff check ml apps/api tests` → **PASS** (`0 error`).
+  - Berkas `hasil/` lama (`per_fold.csv`, `per_pengguna.csv`, `ringkasan.json`, `konfigurasi_eksperimen.json`, dan 2 grafik lama) terverifikasi **tidak berubah**.
+
+### Perintah Pemulihan Aman Fase 02
+
+- Kembali ke checkpoint Fase 01 tanpa kehilangan riwayat lokal:
+  ```powershell
+  git status --short --branch
+  git diff --stat
+  ```
+- Mengulang eksperimen Fase 02 secara terisolasi:
+  ```powershell
+  $env:LAYAR_DATA_MODE = "local"
+  $env:OMP_NUM_THREADS = "4"
+  $env:OPENBLAS_NUM_THREADS = "4"
+  uv run --frozen python -m ml.experiments
+  uv run --frozen pytest -q
+  uv run --frozen ruff check ml apps/api tests
+  ```

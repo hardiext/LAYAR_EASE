@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-29T05:31:27.115486+00:00",
+  "total_elapsed_seconds": 18.8803,
+  "fold_split_and_hash_seconds": 0.5606,
+  "per_fold_timings": [
+    {
+      "fold": 1,
+      "matrix_build_seconds": 0.0663,
+      "ease_fit_seconds": 0.2982,
+      "item_knn_fit_seconds": 0.1964,
+      "most_popular_fit_seconds": 0.0034,
+      "ranking_and_eval_seconds": 3.2645,
+      "fold_total_seconds": 3.9206
+    },
+    {
+      "fold": 2,
+      "matrix_build_seconds": 0.0544,
+      "ease_fit_seconds": 0.2667,
+      "item_knn_fit_seconds": 0.1443,
+      "most_popular_fit_seconds": 0.0032,
+      "ranking_and_eval_seconds": 3.09,
+      "fold_total_seconds": 3.6548
+    },
+    {
+      "fold": 3,
+      "matrix_build_seconds": 0.0569,
+      "ease_fit_seconds": 0.2515,
+      "item_knn_fit_seconds": 0.1443,
+      "most_popular_fit_seconds": 0.0029,
+      "ranking_and_eval_seconds": 2.9304,
+      "fold_total_seconds": 3.4837
+    },
+    {
+      "fold": 4,
+      "matrix_build_seconds": 0.0571,
+      "ease_fit_seconds": 0.2595,
+      "item_knn_fit_seconds": 0.1481,
+      "most_popular_fit_seconds": 0.0029,
+      "ranking_and_eval_seconds": 2.9798,
+      "fold_total_seconds": 3.545
+    },
+    {
+      "fold": 5,
+      "matrix_build_seconds": 0.0556,
+      "ease_fit_seconds": 0.2353,
+      "item_knn_fit_seconds": 0.1494,
+      "most_popular_fit_seconds": 0.003,
+      "ranking_and_eval_seconds": 3.1298,
+      "fold_total_seconds": 3.6692
+    }
+  ],
+  "environment": {
+    "python_version": "3.12.10",
+    "numpy_version": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4"
+  }
+}

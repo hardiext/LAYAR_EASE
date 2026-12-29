@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "tolerance_full_precision": 1e-12,
+  "saved_baseline_path": "C:\\VS Code\\LAYAR_EASE\\hasil\\ringkasan.json",
+  "all_match_4dp": true,
+  "all_match_saved_full_precision": true,
+  "comparisons": {
+    "ease": {
+      "precision_at_10": {
+        "actual_mean": 0.25722817131273273,
+        "actual_std": 0.003123377486666482,
+        "actual_mean_4dp": 0.2572,
+        "historical_reference_4dp": 0.2572,
+        "delta_vs_historical": 2.8171312732749865e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.25722817131273273,
+        "saved_hasil_std": 0.003123377486666482,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "recall_at_10": {
+        "actual_mean": 0.2839880242671443,
+        "actual_std": 0.006062937323179911,
+        "actual_mean_4dp": 0.284,
+        "historical_reference_4dp": 0.284,
+        "delta_vs_historical": -1.1975732855662446e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.2839880242671443,
+        "saved_hasil_std": 0.006062937323179911,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "ndcg_at_10": {
+        "actual_mean": 0.3643771309421051,
+        "actual_std": 0.0034653964500891655,
+        "actual_mean_4dp": 0.3644,
+        "historical_reference_4dp": 0.3644,
+        "delta_vs_historical": -2.286905789489202e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.3643771309421051,
+        "saved_hasil_std": 0.0034653964500891655,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "hit_rate_at_10": {
+        "actual_mean": 0.8626708058990582,
+        "actual_std": 0.010381724223893891,
+        "actual_mean_4dp": 0.8627,
+        "historical_reference_4dp": 0.8627,
+        "delta_vs_historical": -2.9194100941820622e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.8626708058990582,
+        "saved_hasil_std": 0.010381724223893891,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      }
+    },
+    "most_popular": {
+      "precision_at_10": {
+        "actual_mean": 0.1344380378484489,
+        "actual_std": 0.003335978886059043,
+        "actual_mean_4dp": 0.1344,
+        "historical_reference_4dp": 0.1344,
+        "delta_vs_historical": 3.8037848448913e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.1344380378484489,
+        "saved_hasil_std": 0.003335978886059043,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "recall_at_10": {
+        "actual_mean": 0.12526277703003125,
+        "actual_std": 0.00391427927841368,
+        "actual_mean_4dp": 0.1253,
+        "historical_reference_4dp": 0.1253,
+        "delta_vs_historical": -3.722296996874763e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.12526277703003125,
+        "saved_hasil_std": 0.00391427927841368,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "ndcg_at_10": {
+        "actual_mean": 0.17591976854915775,
+        "actual_std": 0.0042926532781801825,
+        "actual_mean_4dp": 0.1759,
+        "historical_reference_4dp": 0.1759,
+        "delta_vs_historical": 1.9768549157750392e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.17591976854915775,
+        "saved_hasil_std": 0.0042926532781801825,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      },
+      "hit_rate_at_10": {
+        "actual_mean": 0.6288280323306935,
+        "actual_std": 0.010312602192603004,
+        "actual_mean_4dp": 0.6288,
+        "historical_reference_4dp": 0.6288,
+        "delta_vs_historical": 2.8032330693483765e-05,
+        "match_4dp": true,
+        "saved_hasil_mean": 0.6288280323306935,
+        "saved_hasil_std": 0.010312602192603004,
+        "delta_vs_saved_hasil_mean": 0.0,
+        "delta_vs_saved_hasil_std": 0.0,
+        "match_saved_full_precision": true
+      }
+    }
+  }
+}
