@@ -1,0 +1,39 @@
+{
+  "n_outer_folds": 5,
+  "ease": {
+    "selected_per_fold": [
+      500.0,
+      500.0,
+      500.0,
+      500.0,
+      500.0
+    ],
+    "unique_values": [
+      500.0
+    ],
+    "frequency": {
+      "500.0": 5
+    },
+    "mode": 500.0,
+    "mode_count": 5,
+    "consistency_ratio": 1.0
+  },
+  "item_knn": {
+    "selected_per_fold": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "unique_values": [
+      100
+    ],
+    "frequency": {
+      "100": 5
+    },
+    "mode": 100,
+    "mode_count": 5,
+    "consistency_ratio": 1.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "coverage": {
+    "expected_ease_inner_evaluations": 90,
+    "actual_ease_inner_evaluations": 90,
+    "expected_itemknn_inner_evaluations": 90,
+    "actual_itemknn_inner_evaluations": 90,
+    "expected_comparison_aggregate_combinations": 60,
+    "actual_comparison_aggregate_combinations": 60,
+    "expected_outer_fold_metric_values": 300,
+    "actual_outer_fold_metric_values": 300,
+    "threshold_sensitivity_rows": 9,
+    "threshold_common_users_rows": 9
+  },
+  "outer_fold_hash_status": "PASS",
+  "leakage_validation_status": "PASS",
+  "baseline_regression_status": "PASS"
+}

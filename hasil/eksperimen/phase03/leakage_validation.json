@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": {
+    "outer_train_test_disjoint_all_folds": true,
+    "inner_train_val_disjoint_all_folds": true,
+    "all_inner_interactions_subset_of_outer_train": true,
+    "outer_test_never_enters_inner_folds": true,
+    "models_popularity_similarity_fitted_train_only": true,
+    "seen_mask_contains_training_history_only": true,
+    "threshold_sensitivity_reuses_frozen_outer_folds": true,
+    "outer_test_ratings_isolated_from_selection": true
+  },
+  "outer_fold_sha256": "b88eb63307f1bf7f9b18994b874821b36b1788103d5c9b8c5685207b5fd6359b",
+  "inner_folds_verified": 15
+}

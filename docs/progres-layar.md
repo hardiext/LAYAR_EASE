@@ -95,3 +95,21 @@ Dokumen ini mencatat hasil verifikasi aktual, perubahan terarah, dan langkah pem
   uv run --frozen pytest -q
   uv run --frozen ruff check ml apps/api tests
   ```
+
+---
+
+## Fase 03 — Nested Cross-Validation, Optimisasi Hiperparameter, & Sensitivitas Ambang
+
+- **Tanggal Verifikasi**: 29 Desember 2026
+- **Branch Kerja Lokal**: `cholid/layar-review`
+- **Commit Checkpoint Fase 02**: `5c557d3` (di atas Fase 01 `5720eb3` dan dasar `75f5b169e22f33bc4c2acf6cb5826ca26128ec87`)
+- **Perubahan Terarah**:
+  - Menambahkan `ml/tuning.py` (Eksperimen A: 5×3 Nested CV EASE `λ ∈ [10, 50, 100, 200, 500, 1000]`; Eksperimen B: 5×3 Nested CV Item-KNN `N ∈ [10, 20, 40, 60, 80, 100]`; Eksperimen C: perbandingan 5 konfigurasi pada `K = 5, 10, 20`; Eksperimen D: sensitivitas ambang `rating ≥ 3, 4, 5` dengan Analisis A & B; checkpoint per fold luar + resume aman).
+  - Menambahkan `tests/test_tuning.py` (5 kelompok pengujian termasuk uji mutasi rating `outer_test` untuk anti-kebocoran).
+  - Menyusun `docs/eksperimen-phase03.md` dan mengekspor 16 berkas JSON/CSV + 6 grafik PNG ke `hasil/eksperimen/phase03/`.
+- **Hasil Verifikasi Nyata**:
+  - `uv run --frozen python -m ml.tuning` → **PASS** (`291,06s` total; `90` evaluasi internal EASE, `90` evaluasi internal Item-KNN, `60` agregat & `300` nilai fold luar; `λ = 500` terpilih di 5/5 fold, `N = 100` terpilih di 5/5 fold).
+  - Regresi baseline (`baseline_regression.json`) → **PASS** (`delta = 0,0` presisi penuh terhadap Fase 02 untuk `EASE Tetap`, `Item-KNN Tetap`, dan `MostPopular`).
+  - `uv run --frozen pytest -q` → **PASS** (`27 passed`).
+  - `uv run --frozen ruff check ml apps/api tests` → **PASS** (`0 error`).
+  - Model demo produksi (`λ = 100`), `hasil/` lama, `hasil/eksperimen/phase02/`, dan `docs/Laporan_LAYAR_Revisi.pdf` (`DRAF`) dipertahankan utuh.

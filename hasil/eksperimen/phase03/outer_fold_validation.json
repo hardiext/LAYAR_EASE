@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "expected_sha256": "b88eb63307f1bf7f9b18994b874821b36b1788103d5c9b8c5685207b5fd6359b",
+  "actual_sha256": "b88eb63307f1bf7f9b18994b874821b36b1788103d5c9b8c5685207b5fd6359b",
+  "hash_matched": true,
+  "n_folds": 5,
+  "total_assigned_ratings": 99684,
+  "folds": [
+    {
+      "fold": 1,
+      "test_ratings": 19937,
+      "test_positives": 11029,
+      "sha256": "a6714bf80a5265deb6abaa39d8eae1611fe8068df80a4d9bb6bf6a0e547527d4"
+    },
+    {
+      "fold": 2,
+      "test_ratings": 19937,
+      "test_positives": 11043,
+      "sha256": "4570dd623d91296158fe234dd1810c1481970a8d76603f81b20e8cd555547196"
+    },
+    {
+      "fold": 3,
+      "test_ratings": 19937,
+      "test_positives": 11043,
+      "sha256": "a8585c72e379cc70d7f1997d5dc1d0f9d2464620bb3aee68ea2249226d0b9454"
+    },
+    {
+      "fold": 4,
+      "test_ratings": 19937,
+      "test_positives": 11051,
+      "sha256": "c2ea4787e3c384242a458202935f9c3a40c73bfee5520fb8008784bf5f70652c"
+    },
+    {
+      "fold": 5,
+      "test_ratings": 19936,
+      "test_positives": 11032,
+      "sha256": "1b1356580912ca5f5474102b86c6880ca8c272a1661842f9817c99aa68cfc3ee"
+    }
+  ]
+}

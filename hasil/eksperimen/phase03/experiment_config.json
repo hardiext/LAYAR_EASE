@@ -1,0 +1,78 @@
+{
+  "phase": "03",
+  "title": "Nested Cross-Validation, Hyperparameter Optimization and Sensitivity Analysis",
+  "generated_at": "2026-12-29T05:45:32.460192+00:00",
+  "config_hash": "60424341bdfd3adef8780b194b42e7be711ca71fb0169ce0984cfacbc1360d7c",
+  "dataset": {
+    "name": "MovieLens 100K",
+    "input_hashes": {
+      "u.data": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490",
+      "u.item": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701",
+      "u.genre": "9757e0d3e6b298159a80dd48eaf938114690e911e39af97a76949ef1663610bb"
+    },
+    "cleaning_stats": {
+      "raw_ratings": 100000,
+      "raw_users": 943,
+      "raw_items": 1682,
+      "unknown_item_ids": [
+        267
+      ],
+      "unknown_ratings_removed": 9,
+      "after_unknown_removed_ratings": 99991,
+      "duplicate_movie_groups": 18,
+      "duplicate_ratings_removed": 307,
+      "clean_ratings": 99684,
+      "clean_users": 943,
+      "clean_items": 1663,
+      "positive_ratings": 55198,
+      "non_positive_ratings": 44486,
+      "rating_distribution": {
+        "1": 6083,
+        "2": 11337,
+        "3": 27066,
+        "4": 34058,
+        "5": 21140
+      },
+      "sparsity": 0.9364344931064673
+    }
+  },
+  "parameters": {
+    "outer_n_folds": 5,
+    "inner_n_folds": 3,
+    "seed": 42,
+    "inner_seed_rule": "seed + outer_fold_number (43..47)",
+    "primary_selection_metric": "ndcg@10",
+    "selection_tie_tolerance": 1e-12,
+    "selection_tie_rule": "smaller hyperparameter value",
+    "ease_lambda_candidates": [
+      10.0,
+      50.0,
+      100.0,
+      200.0,
+      500.0,
+      1000.0
+    ],
+    "item_knn_neighbor_candidates": [
+      10,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "fixed_ease_lambda": 100.0,
+    "fixed_item_knn_neighbors": 40,
+    "comparison_k_values": [
+      5,
+      10,
+      20
+    ],
+    "sensitivity_thresholds": [
+      3,
+      4,
+      5
+    ],
+    "sensitivity_k": 10,
+    "positive_threshold_reference": 4
+  }
+}

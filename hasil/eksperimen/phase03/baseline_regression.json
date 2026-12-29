@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "tolerance": 1e-12,
+  "phase02_reference_path": "C:\\VS Code\\LAYAR_EASE\\hasil\\eksperimen\\phase02\\metrics_summary.csv",
+  "original_hasil_path": "C:\\VS Code\\LAYAR_EASE\\hasil\\ringkasan.json",
+  "all_match_full_precision": true,
+  "comparisons": {
+    "ease_fixed": {
+      "precision_at_10": {
+        "actual_mean": 0.25722817131273273,
+        "phase02_mean": 0.25722817131273273,
+        "delta_mean": 0.0,
+        "actual_std": 0.003123377486666482,
+        "phase02_std": 0.003123377486666482,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "recall_at_10": {
+        "actual_mean": 0.2839880242671443,
+        "phase02_mean": 0.2839880242671443,
+        "delta_mean": 0.0,
+        "actual_std": 0.006062937323179911,
+        "phase02_std": 0.006062937323179911,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "ndcg_at_10": {
+        "actual_mean": 0.3643771309421051,
+        "phase02_mean": 0.3643771309421051,
+        "delta_mean": 0.0,
+        "actual_std": 0.0034653964500891655,
+        "phase02_std": 0.0034653964500891655,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "hit_rate_at_10": {
+        "actual_mean": 0.8626708058990582,
+        "phase02_mean": 0.8626708058990582,
+        "delta_mean": 0.0,
+        "actual_std": 0.010381724223893891,
+        "phase02_std": 0.010381724223893891,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      }
+    },
+    "item_knn_fixed": {
+      "precision_at_10": {
+        "actual_mean": 0.23618086563566684,
+        "phase02_mean": 0.23618086563566684,
+        "delta_mean": 0.0,
+        "actual_std": 0.003526787123364283,
+        "phase02_std": 0.003526787123364283,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "recall_at_10": {
+        "actual_mean": 0.2518325336779082,
+        "phase02_mean": 0.2518325336779082,
+        "delta_mean": 0.0,
+        "actual_std": 0.004989990896926644,
+        "phase02_std": 0.004989990896926644,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "ndcg_at_10": {
+        "actual_mean": 0.3229775022803922,
+        "phase02_mean": 0.3229775022803922,
+        "delta_mean": 0.0,
+        "actual_std": 0.004326638622812677,
+        "phase02_std": 0.004326638622812677,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "hit_rate_at_10": {
+        "actual_mean": 0.8269504993352133,
+        "phase02_mean": 0.8269504993352133,
+        "delta_mean": 0.0,
+        "actual_std": 0.008747334737565898,
+        "phase02_std": 0.008747334737565898,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      }
+    },
+    "most_popular": {
+      "precision_at_10": {
+        "actual_mean": 0.1344380378484489,
+        "phase02_mean": 0.1344380378484489,
+        "delta_mean": 0.0,
+        "actual_std": 0.003335978886059043,
+        "phase02_std": 0.003335978886059043,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "recall_at_10": {
+        "actual_mean": 0.12526277703003125,
+        "phase02_mean": 0.12526277703003125,
+        "delta_mean": 0.0,
+        "actual_std": 0.00391427927841368,
+        "phase02_std": 0.00391427927841368,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "ndcg_at_10": {
+        "actual_mean": 0.17591976854915775,
+        "phase02_mean": 0.17591976854915775,
+        "delta_mean": 0.0,
+        "actual_std": 0.0042926532781801825,
+        "phase02_std": 0.0042926532781801825,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      },
+      "hit_rate_at_10": {
+        "actual_mean": 0.6288280323306935,
+        "phase02_mean": 0.6288280323306935,
+        "delta_mean": 0.0,
+        "actual_std": 0.010312602192603004,
+        "phase02_std": 0.010312602192603004,
+        "delta_std": 0.0,
+        "match_full_precision": true
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-29T05:45:32.460192+00:00",
+  "total_elapsed_seconds": 291.0641,
+  "resumed_outer_folds": [],
+  "per_outer_fold_timings": [
+    {
+      "outer_fold": 1,
+      "inner_cv_seconds": 49.3495,
+      "outer_eval_seconds": 4.8206,
+      "threshold_sensitivity_seconds": 11.1304,
+      "outer_fold_total_seconds": 65.4803
+    },
+    {
+      "outer_fold": 2,
+      "inner_cv_seconds": 38.8851,
+      "outer_eval_seconds": 4.3809,
+      "threshold_sensitivity_seconds": 10.926,
+      "outer_fold_total_seconds": 54.3578
+    },
+    {
+      "outer_fold": 3,
+      "inner_cv_seconds": 42.2304,
+      "outer_eval_seconds": 4.538,
+      "threshold_sensitivity_seconds": 13.0043,
+      "outer_fold_total_seconds": 60.0154
+    },
+    {
+      "outer_fold": 4,
+      "inner_cv_seconds": 39.6072,
+      "outer_eval_seconds": 4.4252,
+      "threshold_sensitivity_seconds": 11.036,
+      "outer_fold_total_seconds": 55.2474
+    },
+    {
+      "outer_fold": 5,
+      "inner_cv_seconds": 40.7005,
+      "outer_eval_seconds": 4.0699,
+      "threshold_sensitivity_seconds": 9.745,
+      "outer_fold_total_seconds": 54.6739
+    }
+  ],
+  "environment": {
+    "python_version": "3.12.10",
+    "numpy_version": "2.3.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "omp_num_threads": "4",
+    "openblas_num_threads": "4",
+    "mkl_num_threads": "4"
+  }
+}
