@@ -14,9 +14,20 @@ const DEFAULT_API_BASE_URL = "http://127.0.0.1:8000";
 
 export function getApiBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  return configured && configured.length > 0
-    ? configured.replace(/\/+$/, "")
-    : DEFAULT_API_BASE_URL;
+  if (configured === "/" || configured === "same-origin") {
+    return "";
+  }
+  if (configured && configured.length > 0) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return "";
+  }
+  return DEFAULT_API_BASE_URL;
 }
 
 export class ApiClientError extends Error {

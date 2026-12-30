@@ -199,4 +199,3 @@ class EvaluationExperimentsResponse(BaseModel):
     active_model: dict | None = None
     phase02: dict | None = None
     phase03: dict | None = None
-    final_model_selection: dict | None = None

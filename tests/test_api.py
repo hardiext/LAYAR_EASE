@@ -158,7 +158,7 @@ def test_validation_errors_and_missing_evaluation_state(tmp_path: Path) -> None:
         assert exp_m["phase02"]["available"] is False
         assert exp_m["phase03"]["available"] is False
 
-    # Actual experiments folder -> returns real saved Phase 02, Phase 03, and Phase 04 data
+    # Actual experiments folder -> returns real saved Phase 02 and Phase 03 data
     with _client() as client:
         r_exp = client.get("/api/v1/evaluation/experiments")
         assert r_exp.status_code == 200

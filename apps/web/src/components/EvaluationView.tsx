@@ -669,26 +669,6 @@ export function EvaluationView() {
                   </tbody>
                 </table>
               </div>
-              {experiments.final_model_selection && (
-                <div className="rounded-xl border border-white/10 bg-[#171717] p-4 text-xs text-neutral-300">
-                  <p className="font-semibold text-white">
-                    Seleksi Model Demonstrasi Akhir ({experiments.final_model_selection.model_identifier})
-                  </p>
-                  <p className="mt-1">
-                    CV internal 5-fold pada seluruh data pengembangan (
-                    {formatIntegerId(experiments.final_model_selection.training_interaction_count)}{" "}
-                    interaksi) memilih{" "}
-                    <strong className="text-white">
-                      λ = {experiments.final_model_selection.selected_lambda}
-                    </strong>{" "}
-                    (nDCG@10 validasi{" "}
-                    {formatScoreId(experiments.final_model_selection.best_validation_ndcg_at_10, 4)}
-                    ). Baseline historis λ ={" "}
-                    {experiments.final_model_selection.historical_baseline_lambda} tetap tersedia
-                    secara terpisah.
-                  </p>
-                </div>
-              )}
             </>
           ) : (
             <p className="text-sm text-neutral-400">

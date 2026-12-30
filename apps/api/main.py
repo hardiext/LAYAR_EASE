@@ -278,15 +278,13 @@ def create_app(
             else {"available": False, "message": "Hasil eksperimen Fase 03 (Nested CV & Sensitivitas) belum tersedia."}
         )
 
-        p4_sel = _read_json_file(exp_root / "phase04" / "final_model_selection.json")
-        any_available = bool(p2_summary or p3_comp or p4_sel)
+        any_available = bool(p2_summary or p3_comp)
         return EvaluationExperimentsResponse(
             available=any_available,
             message=None if any_available else "Data eksperimen tambahan belum tersedia di hasil/eksperimen/.",
             active_model=active_model,
             phase02=phase02_payload,
             phase03=phase03_payload,
-            final_model_selection=p4_sel,
         )
 
     return app

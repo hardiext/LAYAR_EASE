@@ -9,9 +9,9 @@ services:
     region: singapore
     buildCommand: |
       pip install uv
-      uv sync --no-dev
+      uv sync --frozen --no-dev
+      uv run python -c "from pathlib import Path; from ml.data import download_movielens_100k; download_movielens_100k(Path('data/raw/ml-100k'))"
       uv run python -m ml.train
-      uv run python -m ml.evaluate
     startCommand: uv run uvicorn apps.api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:

@@ -202,16 +202,4 @@ export interface EvaluationExperimentsResponse {
     threshold_sensitivity?: Array<Record<string, string>>;
     threshold_common_users?: Array<Record<string, string>>;
   } | null;
-  final_model_selection: {
-    model_identifier: string;
-    selected_lambda: number;
-    historical_baseline_lambda: number;
-    positive_threshold: number;
-    training_interaction_count: number;
-    best_validation_ndcg_at_10: number;
-    selection_protocol?: {
-      method?: string;
-      note?: string;
-    };
-  } | null;
 }
