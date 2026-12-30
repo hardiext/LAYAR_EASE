@@ -113,3 +113,32 @@ Dokumen ini mencatat hasil verifikasi aktual, perubahan terarah, dan langkah pem
   - `uv run --frozen pytest -q` → **PASS** (`27 passed`).
   - `uv run --frozen ruff check ml apps/api tests` → **PASS** (`0 error`).
   - Model demo produksi (`λ = 100`), `hasil/` lama, `hasil/eksperimen/phase02/`, dan `docs/Laporan_LAYAR_Revisi.pdf` (`DRAF`) dipertahankan utuh.
+
+---
+
+## Fase 04 — Integrasi Akademik Akhir, Konsistensi Model, QA, & Kesiapan Pengumpulan
+
+- **Tanggal Verifikasi**: 29 Desember 2026
+- **Branch Kerja Lokal**: `cholid/layar-review`
+- **Commit Checkpoint Fase 03**: `a2fb7fe` (di atas Fase 02 `5c557d3`, Fase 01 `5720eb3`, dasar `75f5b16`)
+- **Perubahan Terarah**:
+  - **Audit numerik independen**: Verifikasi ulang presisi penuh (`max_recalc_diff = 0,0`) + verifikasi Python contoh manual ilustratif 5×5 (EASE & Item-KNN) dan contoh evaluasi aktual Fold 1 Pengguna ID 1.
+  - **Seleksi model demonstrasi akhir terisolasi (`ml/select_final_model.py`, `tests/test_final_model.py`)**: CV internal 5-fold pada seluruh `99.684` interaksi bersih (`seed = 142`, ambang `≥ 4`, `nDCG@10`) memilih `λ = 200` (`nDCG@10 = 0,3733` vs `λ = 500 = 0,3714`) dan menyimpan artefak terpisah ke `ml/artifacts/final/` (`gitignored`) serta audit `hasil/eksperimen/phase04/final_model_selection.json`. Baseline historis `λ = 100` (`ml/artifacts/`) tetap utuh sebagai bawaan.
+  - **Integrasi aplikasi terbatas**: Menambahkan endpoint baca-saja `GET /api/v1/evaluation/experiments`, sub-tab terpisah di dalam tab `Evaluasi` (`Baseline Asli`, `Multi-K`, `Nested CV & Tuning`, `Sensitivitas Threshold`), serta label `λ` dinamis dari `/health`.
+  - **Paket akhir `docs/final/`**: `Laporan_LAYAR_EASE.docx` & `.pdf` (DRAF), `Tanya_Jawab_LAYAR.md` / `.docx` / `.pdf` (40 pertanyaan), `Panduan_Demo_LAYAR.md`, `Checklist_Pengumpulan.md`, `Final_Verification.json`, 6 diagram vektor SVG/PNG (`diagrams/`), dan 12 tangkapan layar aktual (`screenshots/`).
+  - **Arsip kode sumber bersih**: `%TEMP%\LAYAR_EASE_Source_Final.zip` (`155` berkas, tanpa `.git`/`.venv`/`node_modules`/`.env`/`data/raw`/`ml/artifacts`) terverifikasi instalasi & tes dari direktori sementara terisolasi.
+- **Status Gerbang Pengumpulan**: Gates A–G & J = **PASS**; Gate H (identitas kelompok) & Gate I (push remote + akses `yesy.diah@ittelkom-pwt.ac.id`) = **PENDING USER ACTION**.
+
+
+## Fase 04B — Koreksi Audit Independen & Verifikasi Rilis (2026-12-29)
+- **Rekonsiliasi Numerik Independen**: Seluruh 60 rata-rata dan 60 SD sampel (`ddof = 1`) dari 300 nilai outer fold direkonsiliasi ulang dengan selisih `0,0`; `selected_parameters.csv` dan `final_model_selection.json` cocok penuh dengan manifest artefak `ml/artifacts/final/manifest.json`. Selisih tak terbulatkan seleksi final `λ = 200` (`0,37330986`) vs `λ = 500` (`0,37138274`) = `+0,001927` (~`0,0019`).
+- **Perbaikan Pelaporan Model Aktif**: `LayarApp.tsx`, `EvaluationView.tsx`, dan `ExplanationModal.tsx` diperbaiki agar tidak pernah menebak `λ = 100` saat metadata kosong/gagal; ditambahkan status netral saat memuat, label `"Parameter model belum tersedia"` saat gagal, peringatan eksplisit saat `/health` dan `/api/v1/evaluation/experiments` tidak sinkron, serta 3 unit test baru (`ModelMetadata.test.tsx`, total 6/6 lulus).
+- **Pembuktian Dua Mode API Lokal & Tangkapan Layar**: Kedua mode (`λ = 100` bawaan dan `λ = 200` via `LAYAR_ARTIFACTS_DIR=ml/artifacts/final`) diverifikasi berurutan; 9 tangkapan layar aktual model `λ = 200` disimpan di `docs/release-04b/screenshots/`; `docs/final/Panduan_Demo_LAYAR.md` diperbarui dengan dua prosedur PowerShell eksplisit.
+- **Revisi Laporan & Bank Soal (`docs/release-04b/`)**: `Laporan_LAYAR_EASE_04B.{docx,pdf}` (26 halaman, 11 anotasi URI aktif, 0 `$`/LaTeX, seluruh 26 halaman diperiksa visual) dan `Tanya_Jawab_LAYAR_04B.{md,docx,pdf}` (Q01–Q40, 11 halaman, 0 `$`/LaTeX, koreksi Q27 & Q40) selesai tanpa menimpa dokumen historis.
+- **Arsip Rilis & Instalasi Bersih Penuh**: `scripts/build-release-zip.py` menghasilkan `LAYAR_EASE_Release_04B.zip` (177 berkas, SHA-256 `699f8b28bebc52321bdf71efc63a57437ef14ea4c21154df9948a2b8bfc5f990`, memuat `Final_Verification.json`). Instalasi bersih di folder temporer kosong lulus penuh: `uv sync --frozen`, unduh MovieLens 100K, `ml.train`, `ml.select_final_model`, `pytest` (28/28), `ruff` (0 galat), `pnpm install --frozen-lockfile`, `typecheck`, `lint`, `vitest` (6/6), `next build`, serta uji browser langsung desktop `1440×900` & mobile `390×844` pada kedua mode (`λ = 100` dan `λ = 200`).
+
+
+## Fase 05B — Notebook Akademik & Transparansi Algoritma (2026-12-30)
+- **Notebook Akademik Portabel**: Dibuat dan dieksekusi `docs/phase05b/LAYAR_EASE_Academic_Notebook.ipynb` (`nbformat 4` ternormalisasi, 41 sel, bagian `00`–`20`, 16 jangkar & ID baris `# E01`–`# E10`, bukti sintetis `4×3` + regresi *ridge* + uji bug normalisasi baris, telusur Pengguna #1/#42/#685, mode `DEMO` dan `FULL_CV` ber-checkpoint). Lulus 2× eksekusi kernel bersih (deterministik 100%) dan lulus uji offline (`17,16` dtk); sesi *hosted Google Colab* dicatat `UNVERIFIED`.
+- **Paritas Produksi & Nested CV Penuh 5-Fold**: `PARITY_05B.csv` lulus `40/40` baris (`max_abs_diff = 4,996e-16 ≤ 1e-10`). `CV_05B.csv` mereproduksi segar seluruh **5/5 fold luar** (205 fit segar dalam `259,15` dtk: `λ = 500` & `N = 100` di 5/5 fold, `max_abs_diff vs Phase 03 = 1,11e-16`).
+- **Koreksi `F01` & `F02` pada Salinan Baru**: `docs/phase05b/evidence/Laporan_LAYAR_EASE_05B.{docx,pdf}` memperbaiki rute `/explanations` → `GET /api/v1/users/{user_id}/explain/{movie_id}` dengan sel identitas sampul 100% kosong (diverifikasi visual). Arsip `LAYAR_EASE_05B_Companion.zip` dan `LAYAR_EASE_Release_05B.zip` dikemas setelah `docs/progres-layar.md` dibekukan dengan SHA-256 tersimpan eksternal.

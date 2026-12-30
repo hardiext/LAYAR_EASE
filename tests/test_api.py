@@ -149,3 +149,23 @@ def test_validation_errors_and_missing_evaluation_state(tmp_path: Path) -> None:
         assert body["available"] is False
         assert "Evaluasi belum dijalankan" in (body["message"] or "")
         assert body["models"] is None
+
+        # Missing experiments folder -> honest available=False
+        r_exp_missing = client_no_eval.get("/api/v1/evaluation/experiments")
+        assert r_exp_missing.status_code == 200
+        exp_m = r_exp_missing.json()
+        assert exp_m["available"] is False
+        assert exp_m["phase02"]["available"] is False
+        assert exp_m["phase03"]["available"] is False
+
+    # Actual experiments folder -> returns real saved Phase 02, Phase 03, and Phase 04 data
+    with _client() as client:
+        r_exp = client.get("/api/v1/evaluation/experiments")
+        assert r_exp.status_code == 200
+        exp = r_exp.json()
+        assert exp["available"] is True
+        assert exp["active_model"]["lambda_reg"] == 100.0
+        assert exp["phase02"]["available"] is True
+        assert len(exp["phase02"]["summary"]) == 9
+        assert exp["phase03"]["available"] is True
+        assert len(exp["phase03"]["comparison_summary"]) == 15

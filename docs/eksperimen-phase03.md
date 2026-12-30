@@ -28,9 +28,7 @@ Fase 03 menjawab lima pertanyaan penelitian melalui eksperimen nyata:
 
 ### Teori & Rasional Kandidat Hiperparameter
 
-- **EASE (`λ ∈ [10, 50, 100, 200, 500, 1000]`)**: Pada optimisasi $\min_B \|X - XB\|_F^2 + \lambda \|B\|_F^2$ dengan $\operatorname{diag}(B) = 0$ (Steck 2019), `λ` mengendalikan penyusutan bobot terhadap matriks Gram $G = X^\top X$:
-  - `λ` terlalu kecil (`10`) menyebabkan *overfitting* terhadap ko-okurensi jarang/berderau sehingga bobot ekstrem menurunkan generalisasi.
-  - `λ` terlalu besar (`1000`) menyebabkan *underfitting* karena penyusutan berlebihan menekan sinyal personalisasi.
+- **EASE (`λ ∈ [10, 50, 100, 200, 500, 1000]`)**: Pada optimisasi $\min_B \|X - XB\|_F^2 + \lambda \|B\|_F^2$ dengan $\operatorname{diag}(B) = 0$ (Steck 2019), `λ` mengendalikan tingkat penyusutan bobot terhadap matriks Gram $G = X^\top X$. Rentang kandidat `10` hingga `1000` dipilih untuk mengamati sensitivitas kinerja validasi internal dari regularisasi rendah hingga tinggi; di antara kandidat yang diuji pada validasi internal 3-fold, `λ = 500` memperoleh rata-rata `nDCG@10` tertinggi (`0,2817`), sedangkan nilai di bawah maupun di atasnya menghasilkan skor validasi internal yang lebih rendah (kurva validasi saja tidak cukup untuk mengklaim *overfitting* atau *underfitting* secara definitif).
 - **Item-KNN Cosine (`N ∈ [10, 20, 40, 60, 80, 100]`)**: `N` membatasi jumlah tetangga positif teratas per film target. `N` terlalu kecil (`10`) memangkas banyak sinyal relevan pada katalog `1.663` film (*under-coverage*), sedangkan `N` lebih besar mengumpulkan lebih banyak bukti kemiripan positif (dengan risiko derau bila terlalu besar).
 
 ---

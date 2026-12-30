@@ -1,7 +1,9 @@
 import type {
+  EvaluationExperimentsResponse,
   EvaluationFoldsResponse,
   EvaluationSummaryResponse,
   ExplanationResponse,
+  HealthResponse,
   RecommendationLimit,
   RecommendationsResponse,
   UserRatingsResponse,
@@ -113,10 +115,23 @@ export function fetchEvaluationSummary(
   return fetchJson<EvaluationSummaryResponse>("/api/v1/evaluation", signal);
 }
 
+export function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
+  return fetchJson<HealthResponse>("/health", signal);
+}
+
 export function fetchEvaluationFolds(
   signal?: AbortSignal
 ): Promise<EvaluationFoldsResponse> {
   return fetchJson<EvaluationFoldsResponse>("/api/v1/evaluation/folds", signal);
+}
+
+export function fetchEvaluationExperiments(
+  signal?: AbortSignal
+): Promise<EvaluationExperimentsResponse> {
+  return fetchJson<EvaluationExperimentsResponse>(
+    "/api/v1/evaluation/experiments",
+    signal
+  );
 }
 
 export function formatScoreId(value: number, digits = 4): string {

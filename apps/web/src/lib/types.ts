@@ -177,3 +177,41 @@ export interface EvaluationFoldsResponse {
   top_k: number;
   folds: FoldResultItem[];
 }
+
+export interface EvaluationExperimentsResponse {
+  available: boolean;
+  message: string | null;
+  active_model: {
+    data_mode: string;
+    artifacts_loaded: boolean;
+    lambda_reg: number | null;
+    positive_threshold: number | null;
+    n_users: number | null;
+    n_movies: number | null;
+  } | null;
+  phase02: {
+    available: boolean;
+    message?: string;
+    summary?: Array<Record<string, string>>;
+  } | null;
+  phase03: {
+    available: boolean;
+    message?: string;
+    selected_parameters?: Array<Record<string, string>>;
+    comparison_summary?: Array<Record<string, string>>;
+    threshold_sensitivity?: Array<Record<string, string>>;
+    threshold_common_users?: Array<Record<string, string>>;
+  } | null;
+  final_model_selection: {
+    model_identifier: string;
+    selected_lambda: number;
+    historical_baseline_lambda: number;
+    positive_threshold: number;
+    training_interaction_count: number;
+    best_validation_ndcg_at_10: number;
+    selection_protocol?: {
+      method?: string;
+      note?: string;
+    };
+  } | null;
+}

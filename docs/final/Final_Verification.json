@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-29T07:00:00+00:00",
+  "project": "LAYAR EASE",
+  "phase": "04B",
+  "branch": "cholid/layar-review",
+  "commits": {
+    "original_reference": "75f5b169e22f33bc4c2acf6cb5826ca26128ec87",
+    "phase01_checkpoint": "5720eb3",
+    "phase02_checkpoint": "5c557d3",
+    "phase03_checkpoint": "a2fb7fe"
+  },
+  "numerical_audit": {
+    "status": "PASS",
+    "clean_interactions": 99684,
+    "users": 943,
+    "canonical_movies": 1663,
+    "positive_interactions_t4": 55198,
+    "outer_fold_sha256": "b88eb63307f1bf7f9b18994b874821b36b1788103d5c9b8c5685207b5fd6359b",
+    "recomputed_means_count": 60,
+    "recomputed_sample_sd_count": 60,
+    "distinct_folds_per_group": 5,
+    "max_mean_diff_vs_comparison_summary": 0.0,
+    "max_std_diff_vs_comparison_summary": 0.0,
+    "selected_params_match_inner_scores": true,
+    "final_selection_matches_manifest": true,
+    "ease_inner_evaluations": 90,
+    "itemknn_inner_evaluations": 90,
+    "outer_fold_metric_values": 300
+  },
+  "three_model_contexts": {
+    "historical_fixed_baseline": {
+      "lambda_reg": 100.0,
+      "artifacts_dir": "ml/artifacts",
+      "outer_5fold_ndcg_at_10": 0.36437713,
+      "outer_5fold_hit_rate_at_10": 0.86267081,
+      "default_local_api_mode": true
+    },
+    "nested_cv_5x3": {
+      "selected_lambda_all_5_outer_folds": 500.0,
+      "outer_5fold_ndcg_at_10": 0.37221325,
+      "outer_5fold_hit_rate_at_10": 0.87096112
+    },
+    "final_demo_model_selection": {
+      "model_identifier": "layar-ease-final-lambda200",
+      "artifacts_dir": "ml/artifacts/final",
+      "selected_lambda": 200.0,
+      "selection_protocol": "5-fold internal CV on 99,684 cleaned interactions (seed=142, metric=nDCG@10)",
+      "selection_ndcg_at_10_lambda200": 0.3733098646486651,
+      "selection_ndcg_at_10_lambda500": 0.37138273917437764,
+      "unrounded_diff_200_minus_500": 0.0019271254742874722,
+      "note": "Selection score is not an independent test score of the 100%-data fitted model; protocol differences do not establish a causal explanation for 500 vs 200."
+    }
+  },
+  "dual_mode_api_verification": {
+    "baseline_lambda_100": {
+      "status": "PASS",
+      "user_1_top1": { "title": "Schindler's List", "score": 0.47672437 },
+      "user_42_top1": { "title": "The Rock", "score": 0.62852471 },
+      "user_685_fallback": "most_popular (Star Wars, 501)",
+      "user_9999_status": 404
+    },
+    "final_lambda_200": {
+      "status": "PASS",
+      "user_1_top1": { "title": "Schindler's List", "score": 0.56696161 },
+      "user_42_top1": { "title": "The Rock", "score": 0.68490531 },
+      "user_685_fallback": "most_popular (Star Wars, 501)",
+      "user_9999_status": 404
+    }
+  },
+  "qa_results": {
+    "pytest": "PASS (28 passed)",
+    "ruff": "PASS (0 errors)",
+    "web_typecheck": "PASS",
+    "web_lint": "PASS",
+    "web_vitest": "PASS (6 passed across 2 test files including active model metadata & mismatch warning)",
+    "web_build": "PASS",
+    "live_final_model_screenshots": "PASS (9 screenshots in docs/release-04b/screenshots/ from live lambda=200 API)",
+    "release_04b_documents": {
+      "report_docx": "docs/release-04b/Laporan_LAYAR_EASE_04B.docx",
+      "report_pdf": "docs/release-04b/Laporan_LAYAR_EASE_04B.pdf (26 pages, 11 clickable URI annotations, 0 raw $, 0 raw LaTeX, all 26 pages visually inspected)",
+      "qbank_md": "docs/release-04b/Tanya_Jawab_LAYAR_04B.md (Q01-Q40)",
+      "qbank_docx": "docs/release-04b/Tanya_Jawab_LAYAR_04B.docx",
+      "qbank_pdf": "docs/release-04b/Tanya_Jawab_LAYAR_04B.pdf (11 pages, 0 raw $, 0 raw LaTeX)"
+    },
+    "archive_builder_script": "scripts/build-release-zip.py",
+    "previous_phase04_zip_readonly_reference_sha256": "8f31981f18f455e8a707178770e445fddc4f03f5c297736480f634bd7fad4f6c",
+    "phase04b_zip_checksum_and_clean_install_record": "Stored externally outside the archive to prevent circular checksum."
+  },
+  "submission_readiness_gates": {
+    "GATE_A_academic_algorithm_requirements": "PASS",
+    "GATE_B_dataset_and_preprocessing": "PASS",
+    "GATE_C_numerical_reproducibility": "PASS",
+    "GATE_D_nested_cv_integrity": "PASS",
+    "GATE_E_application_functionality": "PASS",
+    "GATE_F_model_consistency": "PASS",
+    "GATE_G_final_pdf_quality": "PASS",
+    "GATE_H_group_identity_completeness": "PENDING USER ACTION",
+    "GATE_I_remote_source_and_lecturer_access": "PENDING USER ACTION",
+    "GATE_J_clean_install_and_demo_readiness": "PENDING POST-PACKAGE CLEAN INSTALL RECORD"
+  }
+}

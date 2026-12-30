@@ -1,0 +1,306 @@
+{
+  "ml/data.py": {
+    "sha256": "550a22698db75d23478edb7547c04bded5ee7633a54dc84b2ca080d2818f5e2c",
+    "lines": 519,
+    "defs": {
+      "compute_file_sha256": [
+        94,
+        100
+      ],
+      "download_movielens_100k": [
+        103,
+        145
+      ],
+      "parse_genres": [
+        148,
+        162
+      ],
+      "extract_title_and_year": [
+        165,
+        189
+      ],
+      "format_display_title": [
+        192,
+        198
+      ],
+      "parse_raw_items": [
+        201,
+        235
+      ],
+      "parse_raw_ratings": [
+        238,
+        250
+      ],
+      "clean_and_deduplicate": [
+        253,
+        415
+      ],
+      "build_interaction_matrices": [
+        418,
+        437
+      ],
+      "load_movielens_100k": [
+        440,
+        467
+      ],
+      "save_processed_dataset": [
+        470,
+        519
+      ]
+    }
+  },
+  "ml/model.py": {
+    "sha256": "6b0730012983fdba7b8f03bafe124d51bdc44c3f64407286585e219ccab1af24",
+    "lines": 352,
+    "defs": {
+      "fit_ease": [
+        77,
+        107
+      ],
+      "fit_most_popular": [
+        110,
+        115
+      ],
+      "score_ease_user": [
+        118,
+        121
+      ],
+      "rank_candidates": [
+        124,
+        149
+      ],
+      "recommend_for_user": [
+        152,
+        234
+      ],
+      "explain_recommendation": [
+        237,
+        352
+      ]
+    }
+  },
+  "ml/evaluate.py": {
+    "sha256": "0434d9acfa3bab22495793a7810c7bee416c0c1ac9e0fc38bd7612c781f256a7",
+    "lines": 617,
+    "defs": {
+      "compute_ranking_metrics": [
+        47,
+        80
+      ],
+      "create_stratified_user_folds": [
+        83,
+        143
+      ],
+      "history_bucket_label": [
+        146,
+        152
+      ],
+      "evaluate_5fold": [
+        155,
+        474
+      ],
+      "export_evaluation_outputs": [
+        477,
+        584
+      ],
+      "main": [
+        587,
+        613
+      ],
+      "_agg": [
+        332,
+        342
+      ]
+    }
+  },
+  "ml/item_knn.py": {
+    "sha256": "388ccad0c54a402ab48735e801fc519435b9cbfc5399addf30483d04e67ec06b",
+    "lines": 120,
+    "defs": {
+      "compute_item_cosine_similarity": [
+        30,
+        56
+      ],
+      "fit_item_knn": [
+        59,
+        106
+      ],
+      "score_item_knn_user": [
+        109,
+        120
+      ]
+    }
+  },
+  "ml/experiments.py": {
+    "sha256": "4099d2f8c724432de6a3a7e33cf65ddff827b3b1af434fb9f3f46a70cf630c45",
+    "lines": 808,
+    "defs": {
+      "compute_fold_assignment_hash": [
+        62,
+        94
+      ],
+      "run_phase02_experiment": [
+        97,
+        510
+      ],
+      "_build_baseline_regression": [
+        513,
+        590
+      ],
+      "export_phase02_outputs": [
+        593,
+        630
+      ],
+      "_generate_phase02_charts": [
+        633,
+        759
+      ],
+      "main": [
+        762,
+        804
+      ]
+    }
+  },
+  "ml/tuning.py": {
+    "sha256": "6a68be89d75951c74eb014e07d3719175db6dd696e9da077edd819fdb26eb288",
+    "lines": 1492,
+    "defs": {
+      "fit_ease_from_gram": [
+        98,
+        115
+      ],
+      "prune_similarity_top_neighbors": [
+        118,
+        154
+      ],
+      "select_best_candidate": [
+        157,
+        171
+      ],
+      "_evaluate_model_on_users": [
+        174,
+        238
+      ],
+      "run_inner_cv_for_outer_fold": [
+        241,
+        408
+      ],
+      "run_phase03_experiment": [
+        411,
+        699
+      ],
+      "_execute_single_outer_fold": [
+        702,
+        981
+      ],
+      "_aggregate_outer_comparison": [
+        984,
+        1037
+      ],
+      "_aggregate_threshold_rows": [
+        1040,
+        1076
+      ],
+      "_compute_parameter_stability": [
+        1079,
+        1108
+      ],
+      "_verify_phase03_baseline_regression": [
+        1111,
+        1178
+      ],
+      "export_phase03_outputs": [
+        1181,
+        1223
+      ],
+      "_generate_phase03_charts": [
+        1226,
+        1451
+      ],
+      "main": [
+        1454,
+        1488
+      ]
+    }
+  },
+  "ml/select_final_model.py": {
+    "sha256": "1b2438ad02d93b66d59ba5cf1a4db9ec59e7e0226b38462c7cc1792a82bb0d23",
+    "lines": 198,
+    "defs": {
+      "select_and_train_final_model": [
+        44,
+        176
+      ],
+      "main": [
+        179,
+        194
+      ]
+    }
+  },
+  "apps/api/main.py": {
+    "sha256": "26d91637258759c8baa96fc3689bb9e00378e5b7094fb2ac99c7a4f259554b93",
+    "lines": 295,
+    "defs": {
+      "_parse_cors_origins": [
+        32,
+        37
+      ],
+      "create_app": [
+        40,
+        292
+      ],
+      "_init_store": [
+        49,
+        74
+      ],
+      "_get_store": [
+        96,
+        99
+      ],
+      "health": [
+        102,
+        115
+      ],
+      "get_user": [
+        118,
+        125
+      ],
+      "get_user_ratings": [
+        128,
+        135
+      ],
+      "get_recommendations": [
+        141,
+        156
+      ],
+      "get_explanation": [
+        162,
+        169
+      ],
+      "get_movie": [
+        172,
+        179
+      ],
+      "get_evaluation": [
+        182,
+        204
+      ],
+      "get_evaluation_folds": [
+        207,
+        221
+      ],
+      "get_evaluation_experiments": [
+        224,
+        290
+      ],
+      "_read_csv_rows": [
+        239,
+        243
+      ],
+      "_read_json_file": [
+        245,
+        248
+      ]
+    }
+  }
+}

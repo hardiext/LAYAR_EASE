@@ -13,6 +13,8 @@ interface ExplanationModalProps {
   explanation: ExplanationResponse | null;
   loading: boolean;
   error: string | null;
+  activeLambda?: number | null;
+  healthStatus?: "loading" | "ready" | "error";
   onClose: () => void;
   onRetry: () => void;
 }
@@ -24,6 +26,8 @@ export function ExplanationModal({
   explanation,
   loading,
   error,
+  activeLambda = null,
+  healthStatus = "error",
   onClose,
   onRetry,
 }: ExplanationModalProps) {
@@ -140,7 +144,13 @@ export function ExplanationModal({
                 Sumber peringkat
               </p>
               <p className="mt-1 text-sm font-semibold text-white">
-                {movie.source === "ease" ? "EASE (λ = 100)" : "Berdasarkan popularitas"}
+                {movie.source === "ease"
+                  ? healthStatus === "loading"
+                    ? "EASE (memuat parameter...)"
+                    : activeLambda !== null
+                      ? `EASE (λ = ${activeLambda})`
+                      : "EASE (parameter belum tersedia)"
+                  : "Berdasarkan popularitas"}
               </p>
               <p className="mt-1 text-[11px] text-neutral-400">
                 Peringkat #{movie.rank} · {formatIntegerId(movie.popularity_count)} penyuka di katalog

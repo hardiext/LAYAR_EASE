@@ -191,3 +191,12 @@ class EvaluationFoldsResponse(BaseModel):
     message: str | None = None
     top_k: int = 10
     folds: list[FoldResultItem] = Field(default_factory=list)
+
+
+class EvaluationExperimentsResponse(BaseModel):
+    available: bool
+    message: str | None = None
+    active_model: dict | None = None
+    phase02: dict | None = None
+    phase03: dict | None = None
+    final_model_selection: dict | None = None

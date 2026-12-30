@@ -14,17 +14,29 @@ import {
 import { AlertCircle, CheckCircle2, RefreshCw } from "lucide-react";
 import {
   ApiClientError,
+  fetchEvaluationExperiments,
   fetchEvaluationFolds,
   fetchEvaluationSummary,
+  fetchHealth,
   formatIntegerId,
   formatPercentId,
   formatScoreId,
 } from "@/lib/api";
-import type { EvaluationFoldsResponse, EvaluationSummaryResponse } from "@/lib/types";
+import type {
+  EvaluationExperimentsResponse,
+  EvaluationFoldsResponse,
+  EvaluationSummaryResponse,
+  HealthResponse,
+} from "@/lib/types";
+
+type EvalSubTab = "baseline" | "multi_k" | "nested_cv" | "threshold";
 
 export function EvaluationView() {
+  const [subTab, setSubTab] = useState<EvalSubTab>("baseline");
   const [summary, setSummary] = useState<EvaluationSummaryResponse | null>(null);
   const [foldsData, setFoldsData] = useState<EvaluationFoldsResponse | null>(null);
+  const [experiments, setExperiments] = useState<EvaluationExperimentsResponse | null>(null);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState<number>(0);
@@ -33,14 +45,21 @@ export function EvaluationView() {
     const controller = new AbortController();
     setLoading(true);
     setError(null);
+    setHealth(null);
+    setExperiments(null);
 
     Promise.all([
       fetchEvaluationSummary(controller.signal),
       fetchEvaluationFolds(controller.signal),
+      fetchEvaluationExperiments(controller.signal).catch(() => null),
+      fetchHealth(controller.signal).catch(() => null),
     ])
-      .then(([sumRes, foldsRes]) => {
+      .then(([sumRes, foldsRes, expRes, healthRes]) => {
+        if (controller.signal.aborted) return;
         setSummary(sumRes);
         setFoldsData(foldsRes);
+        setExperiments(expRes);
+        setHealth(healthRes);
       })
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") {
@@ -159,10 +178,71 @@ export function EvaluationView() {
       {/* Monochrome Editorial Header */}
       <header className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium tracking-[0.16em] text-neutral-500 uppercase">
-          <span>LAYAR / EVALUASI AKADEMIK 5-FOLD</span>
+          <span>LAYAR / EVALUASI AKADEMIK 5-FOLD (BASELINE HISTORIS λ = 100 · SEED 42)</span>
           <span>
-            METRIK TETAP @10 · <span className="normal-case">λ</span> = 100 · SEED 42
+            {(() => {
+              const hLam =
+                typeof health?.lambda_reg === "number" && Number.isFinite(health.lambda_reg)
+                  ? health.lambda_reg
+                  : null;
+              const eLam =
+                typeof experiments?.active_model?.lambda_reg === "number" &&
+                Number.isFinite(experiments.active_model.lambda_reg)
+                  ? experiments.active_model.lambda_reg
+                  : null;
+              const resolvedLam = hLam ?? eLam;
+              const resolvedThresh = experiments?.active_model?.positive_threshold ?? null;
+              if (resolvedLam === null) {
+                return "PARAMETER MODEL BELUM TERSEDIA";
+              }
+              return `MODEL AKTIF API: λ = ${resolvedLam}${resolvedThresh !== null ? ` · AMBANG ≥ ${resolvedThresh}` : ""}`;
+            })()}
           </span>
+        </div>
+
+        {typeof health?.lambda_reg === "number" &&
+          typeof experiments?.active_model?.lambda_reg === "number" &&
+          health.lambda_reg !== experiments.active_model.lambda_reg && (
+            <div
+              role="alert"
+              className="rounded-xl border border-amber-400/40 bg-amber-950/40 px-4 py-3 text-xs text-amber-200"
+            >
+              Peringatan: sumber metadata model aktif tidak konsisten (/health melaporkan λ ={" "}
+              {health.lambda_reg}, sedangkan /evaluation/experiments melaporkan λ ={" "}
+              {experiments.active_model.lambda_reg}). Muat ulang halaman atau periksa konfigurasi
+              server API.
+            </div>
+          )}
+
+        {/* Sub-view Switcher inside existing Evaluasi tab */}
+        <div
+          role="tablist"
+          aria-label="Bagian evaluasi akademik"
+          className="flex flex-wrap gap-2"
+        >
+          {(
+            [
+              { id: "baseline", label: "Baseline Asli (@10)" },
+              { id: "multi_k", label: "Multi-K (5/10/20)" },
+              { id: "nested_cv", label: "Nested CV & Tuning" },
+              { id: "threshold", label: "Sensitivitas Threshold" },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={subTab === item.id}
+              onClick={() => setSubTab(item.id)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                subTab === item.id
+                  ? "bg-white text-black"
+                  : "border border-white/10 bg-[#141414] text-neutral-300 hover:bg-[#1c1c1c]"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -480,6 +560,204 @@ export function EvaluationView() {
           </dl>
         </div>
       </div>
+
+      {/* Additional Experiment Sub-Views (read directly from /api/v1/evaluation/experiments) */}
+      {subTab === "multi_k" && (
+        <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
+          <h2 className="text-xl font-semibold text-white">
+            Perbandingan Multi-K (K = 5, 10, 20) — MostPopular, Item-KNN, dan EASE
+          </h2>
+          {experiments?.phase02?.available && experiments.phase02.summary ? (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-white/10 text-[10px] tracking-wider text-neutral-400 uppercase">
+                    <th className="py-2.5 pr-3">K</th>
+                    <th className="py-2.5 pr-3">Algoritma</th>
+                    <th className="py-2.5 pr-3 text-right">Precision@K (±SD)</th>
+                    <th className="py-2.5 pr-3 text-right">Recall@K (±SD)</th>
+                    <th className="py-2.5 pr-3 text-right">nDCG@K (±SD)</th>
+                    <th className="py-2.5 text-right">Hit Rate@K (±SD)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] tabular-nums">
+                  {experiments.phase02.summary.map((row, idx) => (
+                    <tr key={`${row.algorithm}-${row.k}-${idx}`}>
+                      <td className="py-2.5 pr-3 font-medium text-white">{row.k}</td>
+                      <td className="py-2.5 pr-3 text-neutral-200">{row.algorithm_label}</td>
+                      <td className="py-2.5 pr-3 text-right text-neutral-200">
+                        {formatScoreId(Number(row.precision_mean), 4)} (±
+                        {formatScoreId(Number(row.precision_std), 4)})
+                      </td>
+                      <td className="py-2.5 pr-3 text-right text-neutral-200">
+                        {formatScoreId(Number(row.recall_mean), 4)} (±
+                        {formatScoreId(Number(row.recall_std), 4)})
+                      </td>
+                      <td className="py-2.5 pr-3 text-right font-semibold text-white">
+                        {formatScoreId(Number(row.ndcg_mean), 4)} (±
+                        {formatScoreId(Number(row.ndcg_std), 4)})
+                      </td>
+                      <td className="py-2.5 text-right text-neutral-200">
+                        {formatScoreId(Number(row.hit_rate_mean), 4)} (±
+                        {formatScoreId(Number(row.hit_rate_std), 4)})
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="text-sm text-neutral-400">
+              {experiments?.phase02?.message ??
+                "Data eksperimen Multi-K belum tersedia. Jalankan `uv run python -m ml.experiments`."}
+            </p>
+          )}
+        </div>
+      )}
+
+      {subTab === "nested_cv" && (
+        <div className="space-y-5 rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
+          <div>
+            <h2 className="text-xl font-semibold text-white">
+              Nested Cross-Validation (5×3) &amp; Seleksi Hiperparameter
+            </h2>
+            <p className="mt-1 text-xs text-neutral-400">
+              Hiperparameter dipilih murni dari rata-rata nDCG@10 validasi internal 3-fold tanpa
+              menyentuh data uji luar. Skor Nested CV adalah estimasi evaluasi, bukan skor langsung
+              model demo 100% data.
+            </p>
+          </div>
+          {experiments?.phase03?.available && experiments.phase03.comparison_summary ? (
+            <>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-white/10 text-[10px] tracking-wider text-neutral-400 uppercase">
+                      <th className="py-2.5 pr-3">Konfigurasi (Uji Luar @10)</th>
+                      <th className="py-2.5 pr-3 text-right">Precision@10</th>
+                      <th className="py-2.5 pr-3 text-right">Recall@10</th>
+                      <th className="py-2.5 pr-3 text-right">nDCG@10</th>
+                      <th className="py-2.5 text-right">Hit Rate@10</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.06] tabular-nums">
+                    {experiments.phase03.comparison_summary
+                      .filter((r) => Number(r.k) === 10)
+                      .map((row) => (
+                        <tr key={row.configuration}>
+                          <td className="py-2.5 pr-3 font-medium text-white">
+                            {row.configuration_label}
+                          </td>
+                          <td className="py-2.5 pr-3 text-right text-neutral-200">
+                            {formatScoreId(Number(row.precision_mean), 4)} (±
+                            {formatScoreId(Number(row.precision_std), 4)})
+                          </td>
+                          <td className="py-2.5 pr-3 text-right text-neutral-200">
+                            {formatScoreId(Number(row.recall_mean), 4)} (±
+                            {formatScoreId(Number(row.recall_std), 4)})
+                          </td>
+                          <td className="py-2.5 pr-3 text-right font-semibold text-white">
+                            {formatScoreId(Number(row.ndcg_mean), 4)} (±
+                            {formatScoreId(Number(row.ndcg_std), 4)})
+                          </td>
+                          <td className="py-2.5 text-right text-neutral-200">
+                            {formatScoreId(Number(row.hit_rate_mean), 4)} (±
+                            {formatScoreId(Number(row.hit_rate_std), 4)})
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+              {experiments.final_model_selection && (
+                <div className="rounded-xl border border-white/10 bg-[#171717] p-4 text-xs text-neutral-300">
+                  <p className="font-semibold text-white">
+                    Seleksi Model Demonstrasi Akhir ({experiments.final_model_selection.model_identifier})
+                  </p>
+                  <p className="mt-1">
+                    CV internal 5-fold pada seluruh data pengembangan (
+                    {formatIntegerId(experiments.final_model_selection.training_interaction_count)}{" "}
+                    interaksi) memilih{" "}
+                    <strong className="text-white">
+                      λ = {experiments.final_model_selection.selected_lambda}
+                    </strong>{" "}
+                    (nDCG@10 validasi{" "}
+                    {formatScoreId(experiments.final_model_selection.best_validation_ndcg_at_10, 4)}
+                    ). Baseline historis λ ={" "}
+                    {experiments.final_model_selection.historical_baseline_lambda} tetap tersedia
+                    secara terpisah.
+                  </p>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-neutral-400">
+              {experiments?.phase03?.message ??
+                "Data Nested CV belum tersedia. Jalankan `uv run python -m ml.tuning`."}
+            </p>
+          )}
+        </div>
+      )}
+
+      {subTab === "threshold" && (
+        <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-6">
+          <div>
+            <h2 className="text-xl font-semibold text-white">
+              Sensitivitas Ambang Rating Positif (≥ 3, ≥ 4, ≥ 5 · K = 10)
+            </h2>
+            <p className="mt-1 text-xs text-neutral-400">
+              Mengubah ambang rating mengubah definisi relevansi dan cakupan pengguna yang layak
+              dievaluasi. Rating ≥ 4 dipertahankan sebagai definisi operasional utama preferensi
+              positif.
+            </p>
+          </div>
+          {experiments?.phase03?.available && experiments.phase03.threshold_sensitivity ? (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-white/10 text-[10px] tracking-wider text-neutral-400 uppercase">
+                    <th className="py-2.5 pr-3">Ambang</th>
+                    <th className="py-2.5 pr-3">Algoritma</th>
+                    <th className="py-2.5 pr-3 text-right">Pengguna/Fold (Eksklusi)</th>
+                    <th className="py-2.5 pr-3 text-right">Precision@10</th>
+                    <th className="py-2.5 pr-3 text-right">Recall@10</th>
+                    <th className="py-2.5 pr-3 text-right">nDCG@10</th>
+                    <th className="py-2.5 text-right">Hit Rate@10</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] tabular-nums">
+                  {experiments.phase03.threshold_sensitivity.map((row, idx) => (
+                    <tr key={`${row.threshold}-${row.algorithm}-${idx}`}>
+                      <td className="py-2.5 pr-3 font-medium text-white">≥ {row.threshold}</td>
+                      <td className="py-2.5 pr-3 text-neutral-200">{row.algorithm_label}</td>
+                      <td className="py-2.5 pr-3 text-right text-neutral-300">
+                        {formatScoreId(Number(row.evaluated_users_mean), 1)} (
+                        {formatScoreId(Number(row.excluded_users_mean), 1)})
+                      </td>
+                      <td className="py-2.5 pr-3 text-right text-neutral-200">
+                        {formatScoreId(Number(row.precision_mean), 4)}
+                      </td>
+                      <td className="py-2.5 pr-3 text-right text-neutral-200">
+                        {formatScoreId(Number(row.recall_mean), 4)}
+                      </td>
+                      <td className="py-2.5 pr-3 text-right font-semibold text-white">
+                        {formatScoreId(Number(row.ndcg_mean), 4)}
+                      </td>
+                      <td className="py-2.5 text-right text-neutral-200">
+                        {formatScoreId(Number(row.hit_rate_mean), 4)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="text-sm text-neutral-400">
+              Data sensitivitas ambang belum tersedia. Jalankan `uv run python -m ml.tuning`.
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

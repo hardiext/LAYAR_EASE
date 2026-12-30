@@ -1,0 +1,8 @@
+{
+  "run1_seconds": 33.55,
+  "run2_seconds": 17.38,
+  "nbformat_valid": true,
+  "deterministic_repro_exact": true,
+  "code_cells_executed": 16,
+  "hosted_colab_status": "UNVERIFIED"
+}

@@ -18,6 +18,7 @@ import {
 import {
   ApiClientError,
   fetchExplanation,
+  fetchHealth,
   fetchRecommendations,
   formatIntegerId,
   formatScoreId,
@@ -52,6 +53,11 @@ export function LayarApp() {
   const [limit, setLimit] = useState<RecommendationLimit>(10);
 
   const [activeUserId, setActiveUserId] = useState<number | null>(null);
+  const [healthState, setHealthState] = useState<{
+    status: "loading" | "ready" | "error";
+    lambdaReg: number | null;
+    dataMode: string | null;
+  }>({ status: "loading", lambdaReg: null, dataMode: null });
   const [data, setData] = useState<RecommendationsResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<{ message: string; isNetwork: boolean } | null>(null);
@@ -180,7 +186,27 @@ export function LayarApp() {
   );
 
   useEffect(() => {
+    const controller = new AbortController();
+    setHealthState({ status: "loading", lambdaReg: null, dataMode: null });
+    fetchHealth(controller.signal)
+      .then((h) => {
+        if (controller.signal.aborted) return;
+        const parsedLambda =
+          typeof h.lambda_reg === "number" && Number.isFinite(h.lambda_reg)
+            ? h.lambda_reg
+            : null;
+        setHealthState({
+          status: parsedLambda !== null ? "ready" : "error",
+          lambdaReg: parsedLambda,
+          dataMode: h.data_mode || null,
+        });
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setHealthState({ status: "error", lambdaReg: null, dataMode: null });
+      });
     return () => {
+      controller.abort();
       recAbortRef.current?.abort();
       explAbortRef.current?.abort();
     };
@@ -695,7 +721,13 @@ export function LayarApp() {
 
         <footer className="mt-14 border-t border-white/[0.06] bg-[#080808] px-4 py-6 text-xs text-neutral-500 sm:px-6 lg:px-10">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-            <span>LAYAR · Rekomendasi Film berbasis EASE (λ = 100)</span>
+            <span>
+              {healthState.status === "loading"
+                ? "LAYAR · Memuat parameter model aktif..."
+                : healthState.status === "ready" && healthState.lambdaReg !== null
+                  ? `LAYAR · Rekomendasi Film berbasis EASE (λ = ${healthState.lambdaReg}${healthState.dataMode ? ` · mode ${healthState.dataMode}` : ""})`
+                  : "LAYAR · Parameter model belum tersedia"}
+            </span>
             <span>Dataset MovieLens 100K (943 pengguna · 1.663 film kanonik)</span>
           </div>
         </footer>
@@ -707,6 +739,8 @@ export function LayarApp() {
           explanation={explanation}
           loading={explLoading}
           error={explError}
+          activeLambda={healthState.lambdaReg}
+          healthStatus={healthState.status}
           onClose={closeModal}
           onRetry={() => {
             if (selectedMovie && data) {

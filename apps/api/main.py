@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -10,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from apps.api.schemas import (
+    EvaluationExperimentsResponse,
     EvaluationFoldsResponse,
     EvaluationSummaryResponse,
     ExplanationResponse,
@@ -21,7 +24,7 @@ from apps.api.schemas import (
 )
 from apps.api.store import LocalDataStore, build_default_store
 from apps.api.supabase_store import SupabaseDataStore, build_supabase_store
-from ml.config import ALLOWED_LIMITS, DEFAULT_LIMIT, DEFAULT_PROCESSED_DATA_DIR
+from ml.config import ALLOWED_LIMITS, DEFAULT_LIMIT, DEFAULT_PROCESSED_DATA_DIR, DEFAULT_RESULTS_DIR
 
 DataStoreType = LocalDataStore | SupabaseDataStore
 
@@ -215,6 +218,75 @@ def create_app(
             available=True,
             top_k=int(summary.get("config", {}).get("top_k", 10)),
             folds=summary.get("folds", []),
+        )
+
+    @app.get("/api/v1/evaluation/experiments", response_model=EvaluationExperimentsResponse)
+    def get_evaluation_experiments() -> EvaluationExperimentsResponse:
+        store = _get_store()
+        art = store.artifacts
+        active_model = {
+            "data_mode": store.data_mode,
+            "artifacts_loaded": art is not None,
+            "lambda_reg": float(art.manifest["config"]["lambda_reg"]) if art else None,
+            "positive_threshold": int(art.manifest["config"].get("positive_threshold", 4)) if art else None,
+            "n_users": int(art.manifest["dimensions"]["n_users"]) if art else None,
+            "n_movies": int(art.manifest["dimensions"]["n_items"]) if art else None,
+        }
+
+        base_results = getattr(store, "results_dir", DEFAULT_RESULTS_DIR)
+        exp_root = Path(base_results) / "eksperimen"
+
+        def _read_csv_rows(path: Path) -> list[dict]:
+            if not path.is_file():
+                return []
+            with path.open("r", encoding="utf-8") as f:
+                return list(csv.DictReader(f))
+
+        def _read_json_file(path: Path) -> dict | None:
+            if not path.is_file():
+                return None
+            return json.loads(path.read_text(encoding="utf-8"))
+
+        p2_dir = exp_root / "phase02"
+        p2_summary = _read_csv_rows(p2_dir / "metrics_summary.csv")
+        phase02_payload = (
+            {
+                "available": True,
+                "config": _read_json_file(p2_dir / "experiment_config.json"),
+                "fold_hash": _read_json_file(p2_dir / "fold_assignment_hash.json"),
+                "validation": _read_json_file(p2_dir / "experiment_validation.json"),
+                "summary": p2_summary,
+            }
+            if p2_summary
+            else {"available": False, "message": "Hasil eksperimen Fase 02 (Multi-K) belum tersedia."}
+        )
+
+        p3_dir = exp_root / "phase03"
+        p3_comp = _read_csv_rows(p3_dir / "comparison_summary.csv")
+        phase03_payload = (
+            {
+                "available": True,
+                "config": _read_json_file(p3_dir / "experiment_config.json"),
+                "validation": _read_json_file(p3_dir / "experiment_validation.json"),
+                "parameter_stability": _read_json_file(p3_dir / "parameter_stability.json"),
+                "selected_parameters": _read_csv_rows(p3_dir / "selected_parameters.csv"),
+                "comparison_summary": p3_comp,
+                "threshold_sensitivity": _read_csv_rows(p3_dir / "threshold_sensitivity.csv"),
+                "threshold_common_users": _read_csv_rows(p3_dir / "threshold_common_users.csv"),
+            }
+            if p3_comp
+            else {"available": False, "message": "Hasil eksperimen Fase 03 (Nested CV & Sensitivitas) belum tersedia."}
+        )
+
+        p4_sel = _read_json_file(exp_root / "phase04" / "final_model_selection.json")
+        any_available = bool(p2_summary or p3_comp or p4_sel)
+        return EvaluationExperimentsResponse(
+            available=any_available,
+            message=None if any_available else "Data eksperimen tambahan belum tersedia di hasil/eksperimen/.",
+            active_model=active_model,
+            phase02=phase02_payload,
+            phase03=phase03_payload,
+            final_model_selection=p4_sel,
         )
 
     return app
